@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CLN STORE </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin:0; 
+            scroll-behavior: smooth;
+        }
+
+        nav { 
+            background:#222; 
+            padding:15px; 
+            position:sticky; 
+            top:0; 
+        }
+
+        nav a { 
+            color:white; 
+            margin:15px; 
+            text-decoration:none; 
+            font-weight:bold;
+        }
+
+        nav a:hover { 
+            color:orange; 
+        }
+
+        section {
+            display: none;
+            padding:60px 20px;
+            min-height:100vh;
+        }
+
+        #home {
+            background:#faa5a5;
+            text-align:center;
+        }
+
+        #products {
+            background:rgb(86, 74, 74);
+        }
+
+        .container { 
+            display:flex; 
+            flex-wrap:wrap; 
+            justify-content:center; 
+        }
+
+        .product { 
+            border:1px solid #ccc; 
+            margin:15px; 
+            padding:15px; 
+            width:220px; 
+            text-align:center; 
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .product img { 
+            width:200px; 
+            height:150px; 
+        }
+
+        button {
+            padding:8px 12px;
+            background:red;
+            border:none;
+            cursor:pointer;
+            color:white;
+            border-radius:4px;
+        }
+
+        button:hover {
+            background:white;
+        }
+
+        #product-details {
+            background:#f9f9f9;
+            text-align:center;
+        }
+
+        #about {
+            background:#eee;
+            text-align:center;
+        }
+
+        footer { 
+            background:#222; 
+            color:white; 
+            text-align:center; 
+            padding:15px; 
+        }
+        #contact{
+            text-align:center;
+        }
+
+        #contact form{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:10px;
+        }
+
+        #contact input,
+        #contact select {
+        width:250px;
+        padding:10px;
+        border-radius:6px;
+        border:1px solid #ccc;
+        }
+
+    </style>
+</head>
+
+<body>
+    <script>
+      function showPage(pageId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+window.onload = function() {
+    showPage("home");
+};
+</script>
+
+
+<nav>
+    <a href="#" onclick="showPage('home')">Home</a>
+    <a href="#" onclick="showPage('products')">Products</a>
+    <a href="#" onclick="showPage('about')">About Us</a>
+    <a href="#" onclick="showPage('contact')">Contact</a>
+</nav>
+    <div style="position:fixed; right:20px; top:70px; font-weight:bold; background:white; padding:8px; border-radius:5px;">
+    🛒 Cart: <span id="cart-count">0</span> |
+    Total: ₱<span id="total-price">0</span>
+    </div>
+
+<section id="home">
+    <h1>CELINE BRAND</h1>
+    <img src="IMAGE/IMAGELOGO.png
+    " width="80%" height="80%">
+    <p>CLN BRAND.</p>
+
+    <button onclick="showPage('products')">Shop Now</button>
+</section>
+
+<section id="products">
+    <h2 style="text-align:center;">Our Products</h2>
+    <div class="container">
+
+
+        <div class="product">
+            <img src="IMAGE/Bag1.png">
+            <h3>Faustine Tote Bag</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Bag2.png">
+            <h3>Dionne Crossbody Bag</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+   
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Bag3.png">
+            <h3>Cozy Tote Bag</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Bag4.png">
+            <h3>Porshia Crossbody Bag</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Bag5.png">
+            <h3>Ellisa Shoulder Bag</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Sandals6.png">
+            <h3>Shaylee Mary Janes </h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Sandals7.png">
+            <h3>Palmetto Mary Janes</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Sandals8.png">
+            <h3>Gayle Ballerinas</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Sandals9.png">
+            <h3>Kazuha Sandals</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Sandals10.png">
+            <h3>Ardina Sandals</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Perfume11.png">
+            <h3>Avery Perfume</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Perfume12.png">
+            <h3>Olivia Perfume</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Perfume13.png">
+            <h3>Giselle Perfume</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Perfume14.png">
+            <h3>Amber Perfume</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+        <div class="product">
+            <img src="IMAGE/Perfume15.png">
+            <h3>Iris Perfume</h3>
+            <p style="font-weight:bold;">₱2,499</p>
+            <button onclick="addToCart(2499)">Add to Cart</button> 
+
+        </div>
+
+    </div>
+</section>
+
+<section id="product-details">
+    <h2>Product Details</h2>
+    <img src="IMAGE/IMAGELOGO.png">
+    <h3>CELINE </h3>
+    <p>CLN premium bags, sandals, wallets, and perfume crafted with exceptional quality..</p>
+    <button onclick="showPage('products')">Back to Products</button>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="text-align: left;">CLN delivers stylish, high-quality pieces made to elevate your everyday look. <br> <br>
+
+Founded on the belief that true style is built on quality and intention, CLN was created for individuals who move with confidence.. <br>
+In a world of fast fashion and passing trends, we design pieces that endure in craftsmanship, in elegance, and in purpose..<br><br>
+
+CLN was created for those who value confidence in the details.  .<br>
+We design modern essentials from bags and wallets to sandals and signature scents made to elevate everyday life. <br>
+luxury should not shout. It should speak quietly through quality. <br><br>
+
+Our focus is simple: <br>
+Clean design, lasting quality, and effortless style thoughtfully crafted essentials that look good and feel even better.<br><br>
+
+
+CLN is crafted for discerning individuals, offering refined essentials that support both daily life and significant milestones with elegance and purpose.<br>
+
+Our core values:<br><br>
+
+Quality      – Every detail reflects care and precision.<br>
+Integrity    – Reliability and trust in everything we create.<br>
+Timelessness – Style and function built to last.<br><br>
+
+More than accessories, CLN represents confidence, refinement, and intention.It is a reminder that the essentials you choose reflect your style and how you carry them matters.<br><br>
+
+CLN Style, Perfected.</p>
+
+Your satisfaction is our priority, with every detail of your shopping made effortless.<p>.</p>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p>We would love to hear from you!</p>
+<h2 style="text-align:center"></h2>
+
+    <form>
+         
+        
+        <input type="text" name="Nameinput" placeholder=" Name" ><br>
+
+        <input type="email" name="PasswordInput" placeholder="Email" ><br>
+        <input type="Phone" name="phoneInput" placeholder="Phone"><br>
+        <input type="submit" value="Register"><br>
+
+        <select>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+            <option>4</option>
+        </select>
+    </form>
+
+    <p style="margin-top:20px;">
+        📧 Email: CLN brand.com <br>
+        📞 Phone: +1 432 988 567 <br>
+        📍 Address: 166 Mabalact City
+    </p>
+</section>
+
+<footer>
+    © 2026 CLN STORE | All Rights Reserved
+</footer>
+<script>
+function showPage(pageId) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById(pageId).style.display = "block";
+}
+
+window.onload = function() {
+    showPage("home");
+};
+</script>
+  <script>
+let count = 0;
+let total = 0;
+
+function addToCart(price) {
+    count++;
+    total += price;
+
+    document.getElementById("cart-count").innerText = count;
+    document.getElementById("total-price").innerText =
+        total.toLocaleString();
+}
+</script>
+
+</body> 
+</html
